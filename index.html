@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Web</title>
+    <style>
+        /* Estilos para que se vea moderna y limpia */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f2f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+        }
+        .calculadora {
+            background-color: #333;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.3);
+            width: 300px;
+        }
+        #pantalla {
+            width: 100%;
+            height: 60px;
+            background-color: #222;
+            color: #fff;
+            text-align: right;
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            padding: 10px;
+            font-size: 2rem;
+            box-sizing: border-box;
+        }
+        .botones {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        button {
+            padding: 20px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: #e0e0e0;
+            transition: background 0.2s;
+        }
+        button:hover { background-color: #d4d4d4; }
+        button.operador { background-color: #ff9500; color: white; }
+        button.operador:hover { background-color: #e08500; }
+        button.claro { background-color: #a5a5a5; }
+        button.claro:hover { background-color: #8e8e8e; }
+        button.igual { grid-column: span 2; background-color: #ff9500; color: white; }
+        button.igual:hover { background-color: #e08500; }
+    </style>
+</head>
+<body>
+
+    <div class="calculadora">
+        <input type="text" id="pantalla" readonly>
+        
+        <div class="botones">
+            <button class="claro" onclick="limpiar()">C</button>
+            <button class="claro" onclick="borrarUno()">←</button>
+            <button class="operador" onclick="agregar('/')">/</button>
+            <button class="operador" onclick="agregar('*')">*</button>
+            
+            <button onclick="agregar('7')">7</button>
+            <button onclick="agregar('8')">8</button>
+            <button onclick="agregar('9')">9</button>
+            <button class="operador" onclick="agregar('-')">-</button>
+            
+            <button onclick="agregar('4')">4</button>
+            <button onclick="agregar('5')">5</button>
+            <button onclick="agregar('6')">6</button>
+            <button class="operador" onclick="agregar('+')">+</button>
+            
+            <button onclick="agregar('1')">1</button>
+            <button onclick="agregar('2')">2</button>
+            <button onclick="agregar('3')">3</button>
+            <button onclick="agregar('.')">.</button>
+            
+            <button onclick="agregar('0')">0</button>
+            <button class="igual" onclick="calcular()">=</button>
+        </div>
+    </div>
+
+    <script>
+        // Lógica en JavaScript
+        const pantalla = document.getElementById('pantalla');
+
+        function agregar(valor) {
+            pantalla.value += valor;
+        }
+
+        function limpiar() {
+            pantalla.value = '';
+        }
+
+        function borrarUno() {
+            pantalla.value = pantalla.value.slice(0, -1);
+        }
+
+        function calcular() {
+            try {
+                // eval() toma el string de la pantalla (ej: "2+3*5") y lo resuelve matemáticamente
+                if (pantalla.value !== "") {
+                    pantalla.value = eval(pantalla.value);
+                }
+            } catch (error) {
+                pantalla.value = 'Error';
+            }
+        }
+    </script>
+</body>
+</html>
